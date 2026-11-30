@@ -1,7 +1,28 @@
-# iSync
+<p align="center">
+  <img src="assets/app-icon-512.png" alt="Ícone do iSync" width="128" height="128">
+</p>
 
-Sincronizador de músicas para iPod em Rust (macOS), inspirado no formato de banco
-documentado pelo [iOpenPod](https://github.com/TheRealSavi/iOpenPod).
+<h1 align="center">iSync</h1>
+
+<p align="center">
+  Sincronizador de músicas e podcasts para iPod, escrito em Rust.<br>
+  macOS · Linux · Windows
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sincronizar.jpg" alt="Tela Sincronizar do iSync" width="720">
+</p>
+
+Inspirado no formato de banco documentado pelo [iOpenPod](https://github.com/TheRealSavi/iOpenPod).
+
+## Telas
+
+**Configurações**: formato de sincronização, podcasts, CDs de áudio, metadados e opções do iPod.
+
+<p align="center">
+  <img src="docs/screenshots/configuracoes.jpg" alt="Configurações: formato de sincronização, podcasts e CDs de áudio" width="49%">
+  <img src="docs/screenshots/configuracoes-2.jpg" alt="Configurações: metadados, opções do iPod e notificações" width="49%">
+</p>
 
 ## Recursos
 
@@ -38,6 +59,23 @@ brew install ffmpeg
 ```bash
 ./bundle.sh   # gera target/iSync.app
 ```
+
+### Outras plataformas
+
+```bash
+brew install zig && cargo install --locked cargo-zigbuild
+./build-all.sh   # dist/: macOS universal, Linux x86_64/arm64, Windows x86_64/arm64
+```
+
+| Recurso | macOS | Linux | Windows |
+|---|---|---|---|
+| Sincronizar, biblioteca, podcasts | ✓ | ✓ | ✓ |
+| Ícone na barra de menus | ✓ | — (fechar a janela encerra o app) | — (idem) |
+| Importar CD de áudio | ✓ | — | — |
+| Ejetar iPod | `diskutil` | `udisksctl` / `gio` / `umount` | Explorer (Shell) |
+
+No Linux é preciso glibc 2.28+ e `ffmpeg` no PATH; no Windows, `ffmpeg.exe` e `ffprobe.exe`
+no PATH ou na mesma pasta do `iSync.exe`.
 
 Antes de cada gravação o `iTunesDB` anterior é salvo como `iPod_Control/iTunes/iTunesDB.isync-backup`.
 
